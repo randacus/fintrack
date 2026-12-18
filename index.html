@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTrack — учёт расходов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>FinTrack</h1>
+    <p class="subtitle">Учёт расходов с конвертацией валют</p>
+  </header>
+
+  <main>
+    <!-- Форма добавления -->
+    <section class="card form-card">
+      <h2>Новая транзакция</h2>
+      <form id="transaction-form">
+        <label>Название
+          <input type="text" id="title" placeholder="Например, обед" required>
+        </label>
+        <label>Сумма
+          <input type="number" id="amount" min="0.01" step="0.01" required>
+        </label>
+        <label>Валюта
+          <select id="currency">
+            <option value="RUB">RUB</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="CNY">CNY</option>
+          </select>
+        </label>
+        <label>Категория
+          <select id="category">
+            <option value="Еда">Еда</option>
+            <option value="Транспорт">Транспорт</option>
+            <option value="Развлечения">Развлечения</option>
+            <option value="Учёба">Учёба</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </label>
+        <button type="submit">Добавить</button>
+      </form>
+      <div id="form-error" class="error" hidden></div>
+    </section>
+
+    <!-- Сводка -->
+    <section class="card summary-card">
+      <h2>Сводка</h2>
+      <p>Всего транзакций: <span id="total-count">0</span></p>
+      <p>Общая сумма (RUB): <span id="total-sum">0.00</span> ₽</p>
+      <div id="category-breakdown"></div>
+    </section>
+
+    <!-- Фильтры и поиск -->
+    <section class="card filters-card">
+      <input type="text" id="search" placeholder="Поиск по названию...">
+      <select id="filter-category">
+        <option value="all">Все категории</option>
+        <option value="Еда">Еда</option>
+        <option value="Транспорт">Транспорт</option>
+        <option value="Развлечения">Развлечения</option>
+        <option value="Учёба">Учёба</option>
+        <option value="Другое">Другое</option>
+      </select>
+      <select id="sort">
+        <option value="date-desc">Сначала новые</option>
+        <option value="date-asc">Сначала старые</option>
+        <option value="amount-desc">По убыванию суммы</option>
+        <option value="amount-asc">По возрастанию суммы</option>
+      </select>
+      <button id="clear-filters">Сбросить</button>
+    </section>
+
+    <!-- Список транзакций -->
+    <section class="card list-card">
+      <h2>История</h2>
+      <div id="loading" hidden>Загрузка курсов валют...</div>
+      <div id="empty" hidden>Транзакций пока нет. Добавьте первую!</div>
+      <div id="no-results" hidden>Ничего не найдено по вашим фильтрам.</div>
+      <ul id="transactions-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
